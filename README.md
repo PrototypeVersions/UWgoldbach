@@ -4,6 +4,7 @@ This repository investigates Blake Myers’s six 2016–2017 drafts on the binar
 
 - [Review of the six drafts](drafts.md) reconstructs the arguments and gives arithmetic counterexamples to particular inferences.
 - [Row switching and reachable primes](switching.md) gives the algorithm, a two-step reachability theorem, a descent for targets coprime to 3, and the finite results.
+- [Can a failed arch force infinitely many fresh factors?](reductio.md) studies complement cycles of arbitrary length and proves a finite lower bound on fresh factors available to a broadened search.
 - [Coprime rows on a diagonal](packing.md) gives a second proof attempt, a sufficient inequality, an unconditional lower bound from the linear sieve, and a construction of large families with composite partners.
 - [Reproducible experiments](arch_experiments.py) use only the Python standard library. Run `python3 arch_experiments.py --limit 50000` to reproduce the tables.
 
