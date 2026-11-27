@@ -17,10 +17,11 @@ def least_walk(n, start, least):
     return False
 
 
-def backtrack(n, start, factors, least, width=None):
+def backtrack(n, start, factors, least, width=None, *, visited=None):
     """Left-to-right depth-first traversal, with each prime expanded only once."""
     pending = [start]
-    visited = set()
+    if visited is None:
+        visited = set()
     while pending:
         p = pending.pop()
         if p in visited:
