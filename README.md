@@ -1,11 +1,12 @@
 # Goldbach and the prime-pairing arches
 
-This repository investigates Blake Myers’s six 2016–2017 drafts on the binary Goldbach conjecture. The conjecture remains open. The main result here concerns which prime factors are reachable when the September row-switching rule is broadened.
+This repository investigates Blake Myers’s six 2016–2017 drafts on the binary Goldbach conjecture. The conjecture remains open. The broadened September rule finds a prime pair within one switch for a density-one set of even targets. Its factor walks can also cycle on arches that contain many prime pairs.
 
 - [Review of the six drafts](drafts.md) reconstructs the arguments and gives arithmetic counterexamples to particular inferences.
 - [Row switching and reachable primes](switching.md) gives the algorithm, a two-step reachability theorem, a descent for targets coprime to 3, and the finite results.
+- [How often does a switch find a prime pair?](exhaustion.md) proves bounds for one and two switches and quantifies how many genuine pairs can be invisible to all the switches on a single arch. [Experiment through one million](exhaustion_experiments.py).
 - [Can a failed arch force infinitely many fresh factors?](reductio.md) studies complement cycles of arbitrary length and proves a finite lower bound on fresh factors available to a broadened search.
 - [Coprime rows on a diagonal](packing.md) gives a second proof attempt, a sufficient inequality, an unconditional lower bound from the linear sieve, and a construction of large families with composite partners.
 - [Reproducible experiments](arch_experiments.py) use only the Python standard library. Run `python3 arch_experiments.py --limit 50000` to reproduce the tables.
 
-The reachability theorem uses the classical Siegel–Walfisz theorem. It proves that many auxiliary primes can be encountered. A proof that some row has two prime endpoints is still missing. The notes make no claim of priority for the derived propositions.
+The reachability argument uses Siegel–Walfisz. The results on successful rows use Salmensuu’s mean-value theorem, an upper-bound sieve and Green–Tao’s count of four primes in arithmetic progression. A uniform existence proof for each individual arch remains open. The notes make no claim of priority for the derived propositions.

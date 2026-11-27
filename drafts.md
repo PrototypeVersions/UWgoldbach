@@ -37,6 +37,8 @@ V_k=\sum_{j=1}^{k}(N+1-2j)=k(N-k).
 $$
 The actual outputs are $2\le k\le N/2$. This proves the product correspondence left open on page 4. If $\Omega$ counts prime factors with multiplicity, then $\Omega(V_k)=\Omega(k)+\Omega(N-k)$. Both summands are at least one. Thus the proposed Lemma 1, on the range of odd inputs relevant to Goldbach, is equivalent to Goldbach. The example input 15 gives $39=3\cdot13$ and $55=5\cdot11$ as its two semiprime outputs. Chen’s theorem gives $\Omega(V_k)\le3$ on some row for every sufficiently large even $N$, since it supplies a prime plus a number with at most two prime factors. Getting the bound down to two would finish the argument. [Chen’s theorem and the binary conjecture](https://mathworld.wolfram.com/GoldbachConjecture.html)
 
+The last-page table gives a second way to read this identity. Write $N=2m$ and let $d=m-k$ be the distance from the midpoint. Columns A, B, C, and so on display $m^2-d^2$ for $d=0,1,2,\ldots$. For example, the positive entries in column B begin $3,8,15,24$ and those in C begin $5,12,21,32$. In each column with $d\ge1$, counting the first positive entry as $n=1$ gives $m=d+n$ and the entry $n(n+2d)$. This proves the column divisibility by $n$. Along each row, the highlighted outputs read from left to right start at $k=2$, which proves the stated divisibility of highlighted entry number $n$ by $n+1$. At the midpoint column A the entries shown start at $m=2$.
+
 ## April 3, 2017 — Boxes and diagonals
 
 In a rectangular box, let $R$ be the positions of prime row labels and $C$ the positions of prime column labels. The grey cells are $R\times C$. Every nonempty grey column automatically contains $|R|$ grey cells, whatever happens on the selected diagonal. If the box is $h$ positions wide, index the columns in reflected order so that the tested pairs have the same index. A lower bound for the diagonal intersection is $\max(0,|R|+|C|-h)$. For arbitrary masks this bound is sharp. Two disjoint sets each with at least two members suffice to disprove the proposed all-but-one rule.
@@ -49,5 +51,3 @@ An example inside the actual prime multiplication table uses these seven consecu
 | Both prime? | No | No | No | No | No | No | No |
 
 The smaller block has five prime labels, including 3, 5, and 7. The larger block has two. Every prime-labelled column has two grey cells. No tested diagonal cell is grey. This is a **subrectangle** of the arch, and $98=19+79$ elsewhere. It refutes the proposed combinatorial implication from equal column counts and prime-rich margins. A theorem about an entire arch must use additional arithmetic involving the positions of the primes. [A different diagonal counting argument](packing.md)
-
-The written arguments in all six drafts were available for review. The image-only final page of the November file could not be independently inspected, so the discussion of that draft addresses the algorithm and conjectured lemma in its text.
