@@ -3,6 +3,7 @@
 This repository investigates Blake Myers’s six 2016–2017 drafts on the binary Goldbach conjecture. The conjecture remains open. The broadened September rule finds a prime pair within one switch for a density-one set of even targets. Its factor walks can also cycle on arches that contain many prime pairs.
 
 - [Review of the six drafts](drafts.md) reconstructs the arguments and gives arithmetic counterexamples to particular inferences.
+- [Transfers from neighboring arches](neighboring_arches.md) proves a common smaller arch supplies many prime-to-almost-prime transfers on every large target, constructs growing factor trees with a common least factor, and tests shifts by six. [Exact checks](neighbor_transfers.py).
 - [What a factor search can leave hidden](hidden_composites.md) bounds the error of factor-only counts on each arch, proves an almost-all supply of double-composite rows for the original screen, and measures what changes under relaxed cutoffs. [Exact factor audit](factor_cutoffs.py).
 - [Combining residue tests on one arch](joint_residues.md) proves a joint capacity bound, identifies a small modulus from a nonzero arithmetic moment, and tests the contribution of visible composite pairs. [Reproduce the comparisons](residue_obstructions.py).
 - [Two routes to a fixed arch](fixed_arch_routes.md) derives a weighted count with a positive average margin and proves that almost every even target admits ordinary factor paths of every prescribed fixed depth leading to a prime pair. [Exact examples](arch_margins.py).
