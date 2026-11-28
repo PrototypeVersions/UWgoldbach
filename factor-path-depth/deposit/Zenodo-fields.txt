@@ -56,7 +56,7 @@ DESCRIPTION — COPY THE FOLLOWING TWO PARAGRAPHS
 
 How many Goldbach partitions can a search reach after a prescribed number of factor steps? For an even integer N, a search at a prime p stops if N − p is prime and otherwise moves to any prime divisor of N − p. Let A_d(N) count the unordered Goldbach partitions reachable by a path of d steps that visits each vertex at most once. For each fixed d ≥ 1, we give an upper bound valid for every sufficiently large even N. For almost all even N, the power d + 2 of log N in the denominator is sharp, even when counting only pairs with exactly d + 2 possible starting vertices. The proof combines an upper-bound sieve with the finite-complexity linear-forms theorem in the primes. The accompanying Python script checks the numerical examples.
 
-The question arose from Blake A. Myers’s 2016–2017 notes on prime-pairing arches and his proposed backtracking rule. OpenAI Codex assisted in exploring the problem, formulating the depth estimates, developing the proofs, writing and running the verification code, and drafting and revising the manuscript.
+Blake A. Myers’s 2016–2017 unpublished notes on prime-pairing arches and his proposed backtracking rule motivated this question. The present argument and text were developed with OpenAI Codex in the UWgoldbach project.
 
 
 KEYWORDS AND SUBJECTS — ENTER EACH TERM SEPARATELY
