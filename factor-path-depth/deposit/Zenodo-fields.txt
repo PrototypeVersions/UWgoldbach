@@ -1,0 +1,106 @@
+ZENODO FORM GUIDE
+Factor-path depth in Goldbach factorization graphs
+Blake A. Myers | Version 1.0
+
+FILES AND FORM
+1. Unzip Myers-Goldbach-Zenodo.zip on your computer.
+2. Sign in to Zenodo and open https://zenodo.org/uploads/new .
+3. Upload the three files inside the Upload-to-Zenodo folder individually.
+   factor-path-depth.pdf  — five-page preprint; select it in the Preview column.
+   main.tex              — complete editable LaTeX source.
+   check.py              — verification script; run with python3 check.py.
+   Keep this guide for filling in the form.
+4. Enter the values below, click Save draft, then Preview. Check that the PDF opens and the creator reads Myers, Blake A. Click Publish and confirm when ready. Zenodo will register the DOI on publication.
+
+
+BASIC INFORMATION
+
+Resource type
+Publication → Preprint (search for “Preprint” in the resource type selector)
+
+Title
+Factor-path depth in Goldbach factorization graphs
+
+Do you already have a DOI for this upload?
+No. Let Zenodo assign the DOI. “Get a DOI now!” is optional if you want to reserve the number before publication.
+
+Publication date
+2026-11-28 for the first public release of this named version. Use the actual first-publication date of this version if it differs.
+
+Creator
+Name type: Person
+Family name: Myers
+Given names: Blake A.
+Role: Author, if the form offers a role.
+ORCID: Use your own verified ORCID if available. Otherwise leave blank.
+Affiliation: Leave blank unless you wish to list an affiliation applicable to this work.
+
+Version
+1.0
+
+Language
+English
+
+Publisher
+Zenodo
+
+Visibility
+Public, with no embargo.
+
+License
+Recommended selection: Creative Commons Attribution 4.0 International (CC BY 4.0), Zenodo’s default. This recommendation is for the files in this record. Select it if you want others to be able to share and adapt them, including commercially, with attribution under the license terms.
+https://creativecommons.org/licenses/by/4.0/
+
+
+DESCRIPTION — COPY THE FOLLOWING TWO PARAGRAPHS
+
+How many Goldbach partitions can a search reach after a prescribed number of factor steps? For an even integer N, a search at a prime p stops if N − p is prime and otherwise moves to any prime divisor of N − p. Let A_d(N) count the unordered Goldbach partitions reachable by a path of d steps that visits each vertex at most once. For each fixed d ≥ 1, we give an upper bound valid for every sufficiently large even N. For almost all even N, the power d + 2 of log N in the denominator is sharp, even when counting only pairs with exactly d + 2 possible starting vertices. The proof combines an upper-bound sieve with the finite-complexity linear-forms theorem in the primes. The accompanying Python script checks the numerical examples.
+
+The question arose from Blake A. Myers’s 2016–2017 notes on prime-pairing arches and his proposed backtracking rule. OpenAI Codex assisted in exploring the problem, formulating the depth estimates, developing the proofs, writing and running the verification code, and drafting and revising the manuscript.
+
+
+KEYWORDS AND SUBJECTS — ENTER EACH TERM SEPARATELY
+
+Goldbach partitions
+Goldbach factorization graphs
+additive number theory
+sieve methods
+linear forms in primes
+graph reachability
+backtracking
+
+
+OPTIONAL RELATED WORK
+
+Relation: Is supplemented by
+Identifier scheme: URL
+Identifier: https://github.com/PrototypeVersions/UWgoldbach/blob/acfbc6681eb94c206be94fa47ad5e7661139c891/factor-path-depth/check.py
+Resource type of related work: Software
+This link points to the exact verification script included in the deposit.
+
+
+OPTIONAL REFERENCES — ONE CITATION PER ENTRY IF DESIRED
+
+Bożek, A. (2019). Exceptional autonomous components of Goldbach factorization graphs. arXiv:1909.09900. https://doi.org/10.48550/arXiv.1909.09900
+
+Ford, K. (2023). Sieve Methods Lecture Notes, Theorem 2.5. https://ford126.web.illinois.edu/sieve2023.pdf
+
+Ford, K., Konyagin, S. V., and Luca, F. (2010). Prime chains and Pratt trees. Geometric and Functional Analysis, 20, 1231–1258. https://doi.org/10.1007/s00039-010-0089-0
+
+Green, B., and Tao, T. (2010). Linear equations in primes. Annals of Mathematics, 171, 1753–1850. https://doi.org/10.4007/annals.2010.171.1753
+
+Tao, T., and Teräväinen, J. Quantitative bounds for Gowers uniformity of the Möbius and von Mangoldt functions. Journal of the European Mathematical Society. https://doi.org/10.4171/JEMS/1404
+
+
+OTHER OPTIONAL FIELDS
+
+Community, additional titles, contributors, grants, awards, journal/volume/issue, conference, alternate identifiers, and extra dates can be left empty unless you have applicable details. The AI assistance is disclosed in the paper and record description. For a citation to the preprint after publication, use the version-specific DOI and Zenodo’s “Cite as” entry on the record page.
+
+
+ZENODO HELP
+
+Create an upload — https://help.zenodo.org/docs/deposit/create-new-upload/
+DOI assignment — https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/
+Publication date — https://help.zenodo.org/docs/deposit/describe-records/publication-date/
+Licensing — https://help.zenodo.org/docs/deposit/describe-records/licenses/
+File preview — https://help.zenodo.org/docs/deposit/manage-files/

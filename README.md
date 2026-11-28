@@ -2,7 +2,7 @@
 
 This repository investigates Blake Myers’s six 2016–2017 drafts on the binary Goldbach conjecture. The conjecture remains open. The broadened September rule finds a prime pair within one switch for a density-one set of even targets. Its factor walks can also cycle on arches that contain many prime pairs.
 
-- [Factor-path depth in Goldbach factorization graphs (PDF)](factor-path-depth/factor-path-depth.pdf) is a self-contained research draft. For each fixed depth it bounds the number of reachable pairs on every arch and matches the logarithmic exponent on almost every arch. [LaTeX source](factor-path-depth/main.tex) · [Independent path counts](factor-path-depth/check.py).
+- [Factor-path depth in Goldbach factorization graphs (PDF)](factor-path-depth/factor-path-depth.pdf), by Blake A. Myers, bounds the number of reachable pairs on every arch for each fixed depth and matches the logarithmic exponent on almost every arch. [LaTeX source](factor-path-depth/main.tex) · [Independent path counts](factor-path-depth/check.py) · [Zenodo upload packet](factor-path-depth/deposit/Myers-Goldbach-Zenodo.zip).
 - [Review of the six drafts](drafts.md) reconstructs the arguments and gives arithmetic counterexamples to particular inferences.
 - [Which prime pairs can a restart reach?](restart_losses.md) counts pairs with exactly four possible starts on almost every arch, bounds all possible incoming factor labels on each arch, and calculates the exact loss from a failed restart. [Exact checks](restart_losses.py).
 - [Two fresh branches on one restart](simultaneous_escape.md) gives a uniform estimate for backtracking past a growing visited set and tests how far a failed seed determines other failed starts. [Exact examples](simultaneous_escape.py).
