@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\hypersetup{pdftitle={Factor-path depth in Goldbach factorization graphs},pdfsubject={Research draft}}
+\begin{document}
+\begin{center}
+{\LARGE Factor-path depth in Goldbach factorization graphs\par}
+\vspace{0.5em}{\small Research draft for specialist review\par}
+\end{center}
+\begin{abstract}
+For even \(N\), a search at a prime \(p\) stops if \(N-p\) is prime and otherwise moves to any prime divisor of \(N-p\). Let \(A_d(N)\) count unordered Goldbach partitions reachable at the end of a simple path of \(d\) such moves. For each fixed \(d\ge1\), we prove a uniform upper bound of order \(N(\log\log N)^{2d+1}/(\log N)^{d+2}\). For almost all even \(N\) the exponent \(d+2\) of \(\log N\) is attained, even by pairs with exactly \(d+2\) possible starting vertices. Each such pair has one sequence of \(d\) nonterminal moves leading to it. The lower bound combines a restriction on possible incoming divisors with the finite-complexity linear-forms theorem in the primes.
+\end{abstract}
+
+\section{The counting question}
+
+For even \(N\ge4\), take the primes \(p\le N-2\) as vertices. If \(N-p\) is composite, draw an arrow \(p\to q\) for each distinct prime divisor \(q\mid N-p\). Otherwise call \(p\) a terminal vertex. Its associated partition is the unordered pair \(\{p,N-p\}\), allowing the diagonal. A path is simple if its vertices are distinct. Write \(A_d(N)\) for the number of partitions reached by at least one simple path of length exactly \(d\). A longer path supplies a suffix of length \(d\), so \(A_{d+1}\le A_d\). \(A_0\) is the usual Goldbach count.
+
+The incoming vertices of a pair are all possible starting vertices of paths to either endpoint, including paths of length zero. Define \(I_d(N)\) to count the pairs \(\{t,r\}\) with \(t\ne r\) whose incoming vertices consist of \(t,r,x_1,\ldots,x_d\), and whose only edges among those vertices are
+\[
+ x_d\longrightarrow x_{d-1}\longrightarrow\cdots\longrightarrow x_1
+       \longrightarrow t .
+\]
+Other edges from a starting vertex can lead away from the pair. In particular \(I_d(N)\le A_d(N)-A_{d+1}(N)\). These definitions concern the existence of a path. A search ordered by least factor may encounter a different pair first.
+
+\begin{theorem}\label{thm:main}
+Fix \(d\ge1\), and put \(L=\log N\), \(L_2=\log\log N\).
+\begin{enumerate}
+\item For every sufficiently large even \(N\),
+\[
+ A_d(N)\ll_d \frac{N L_2^{\,2d+1}}{L^{d+2}} .
+\]
+\item Fix an odd prime \(k\). Among even \(N\) for which \(k\) is the least prime not dividing \(N\), all but a relative density-zero set satisfy
+\[
+ I_d(N)\gg_{k,d} \frac{N}{L^{d+2}}.
+\]
+\item For every function \(w(N)\to\infty\), all but a density-zero set of even \(N\) satisfy \(I_d(N)\ge N/(w(N)L^{d+2})\).
+\end{enumerate}
+\end{theorem}
+
+Thus \(\log(N/A_d(N))/\log\log N\) tends to \(d+2\) in density among the even integers. For almost all even \(N\), the fraction \(A_{d+1}(N)/A_d(N)\) tends to zero, by parts 1 and 3 with \(w(N)=L_2\). Here convergence in density means that the proportion of deviations exceeding any fixed positive tolerance tends to zero. The result concerns how representations are reached. It leaves open the existence of a representation for each even target.
+
+\clearpage
+\noindent\textit{Related work.} Bo\.zek~\cite{bozek} defines the weighted arc \(q\to p\) by \(q\mid N-p\). Reversing his arcs, forgetting multiplicities and stopping upon reaching a prime partner gives precisely the search above. His Theorems 2.6 and 4.1 relate exceptional autonomous components to counterexamples and to reachability from the set of all Goldbach components. Here the object counted is an individual terminal pair at a prescribed depth. Prime chains with \(p_j\mid(p_{j+1}-1)\) are studied by Ford, Konyagin and Luca~\cite{fkl}. In our relation \(p_j\mid(N-p_{j+1})\) the shift varies with the target and the terminal vertex must have a prime complement.
+
+\section{A uniform upper bound}
+
+Fix \(N,d\), and set \(K=L^{2d+5}\). First discard every pair reached along a path of length \(d\) containing a vertex at most \(N/K\). From each such small vertex, at most \(d\) more steps are needed to reach the pair. Each step has at most \(\log_2 N\) choices. Counting all small integers as possible starting vertices bounds the number of discarded pairs by
+\[
+ O_d\bigl((N/K)(1+\log_2 N)^d\bigr)\ll_d N/L^{d+5}.
+\]
+This count is of pairs. The number of paths entering the small vertex is immaterial.
+
+Write the remaining paths backwards from an endpoint \(t\). Set \(T_0=t\), \(R=N-t\), and
+\[
+ T_i=N-j_i T_{i-1},\qquad 2\le j_i\le K,\qquad 1\le i\le d .
+\]
+All \(m=d+2\) numbers \(T_0,\ldots,T_d,R\) must be prime. Write \(P_i=j_1\cdots j_i\). The coefficient of \(t\) in \(T_i\) is \((-1)^iP_i\), so \(0<T_d<N\) restricts \(t\) to an interval of length \(N/P_d\).
+
+For fixed multipliers the forms have distinct rational zeros in \(t\). Indeed for \(i>h\) write \(T_i=uN+vT_h\). Recursion gives \(u\equiv1\bmod j_i\), so a zero of \(T_h\) is not a zero of \(T_i\). At \(t=N\) the integer \(T_i/N\) is \(1\bmod j_i\) for \(i\ge1\), and \(T_0=N\). This separates \(R\) as well.
+
+Translate the interval into one starting at 1, enlarging it to length \(\lceil N/P_d\rceil+1\) if needed. For primitive admissible forms \(a_it+b_i\) the upper-bound sieve~\cite[Theorem 2.5]{ford} gives
+\[
+ \ll_m\frac{N/P_d}{L^m}
+ \prod_{\ell\mid\Delta}(1-1/\ell)^{\rho(\ell)-m},
+ \qquad
+ \Delta=\left|\prod_i a_i\prod_{i<h}(a_i b_h-a_h b_i)\right|,
+\]
+where \(\rho(\ell)\) counts forbidden residues. Here \(\log(N/P_d)\asymp_d L\), the determinants are unchanged by translation, and \(1\le\Delta\le N^{O_d(1)}\). The translated \(T_0\) has slope 1, hence \(\rho(\ell)\ge1\). The classical bound \(n/\varphi(n)\ll\log\log(3n)\) makes the product \(O_d(L_2^{m-1})\). A nonprimitive form can take a positive prime value at only one argument, since that prime must equal its content. For a primitive inadmissible system some \(\ell\le m\) divides the product at every argument, so at most \(m\) arguments can give simultaneous positive primes. The \(O_d(K^d)\) cost over all such tuples is negligible. Finally
+\[
+ \sum_{2\le j_1,\ldots,j_d\le K}\frac1{P_d}
+   =\left(\sum_{2\le j\le K}j^{-1}\right)^d\ll_d L_2^d .
+\]
+This proves part 1.
+
+\clearpage
+\section{Prescribing all the starting vertices}
+
+Fix the least prime \(k\nmid N\), necessarily odd. Any integer \(2\le j<k\) shares a prime divisor with \(N\). Consequently, if \(y>N/(k+2)\), a possible parent \(N-jy\) has only one ordinary candidate with \((j,N)=1\), namely \(N-ky\). Indeed \(j<k+2\) and \(k+1\) is even. When \(y>N/k\), even that candidate disappears. If \((j,N)>1\), the positive integer \(N-jy\) can be prime only when it equals a prime divisor of \(j\). We discard these few possibilities explicitly below, thereby including starts at divisors of \(N\) in the theorem.
+
+Put \(s=N/(k+1)\) and set
+\[
+ T_0=t,\quad T_i=N-kT_{i-1}=s+(-k)^i(t-s),\quad R=N-t.
+\]
+Let \(\eta=3/(2k(k+1))\). For \(X<N\le2X\), restrict \(t\) to
+\[
+ aN<t<aN+\delta X,\qquad a=\frac1{k+1}+\frac{\eta}{(-k)^d},
+\]
+where \(\delta>0\) is sufficiently small in terms of \(k,d\). At \(t=aN\), the last vertex equals \(s+\eta N>N/k\); all preceding vertices differ from \(s\) by at most \(\eta N/k\). The inequalities
+\[
+ \frac{\eta}{k}<\frac1{(k+1)(k+2)},\qquad
+ \frac{\eta}{k}<\frac1{k(k+1)}
+\]
+ensure \(N/(k+2)<T_i<N/k\) for \(i<d\). The strict margins persist throughout the chosen interval, with \(N/k<T_d<N/2\), \(R>N/2\), and all \(d+2\) values distinct and comparable to \(X\).
+
+For each \(i\le d\) and each \(2\le j<k+2\) with \((j,N)>1\), discard \(t\) solving \(N-jT_i=\ell\) for a prime \(\ell\mid j\). This removes \(O_{k,d}(1)\) arguments per \(N\). If the remaining forms are all prime, the full set of parents of \(T_i\) is \(\{T_{i+1}\}\) for \(i<d\). Neither \(T_d\) nor \(R\) has a parent. Each arrow is genuine since \(N-T_{i+1}=kT_i\) is composite. Reading backwards from \(t,R\) now gives exactly the vertices and arrows in the definition of \(I_d\). Distinct \(t\) give distinct partitions because \(t<N/2\).
+
+\paragraph{Local solubility.}
+Set \(m=d+2\). For each prime \(\ell\) and each residue \(b\) of \(N\), let
+\[
+ v_\ell(b)=\frac{\#\{t\bmod\ell:\ \ell\nmid R\prod_{i=0}^d T_i\}}
+                    {\ell(1-1/\ell)^m}.
+\]
+The following choices prove positivity for admissible target residues. At 2 take odd \(t\). At odd \(\ell\mid N\) take \(t=1\), since \(k\nmid N\). At \(\ell=k\), avoid \(0,N\) for \(t\), as every \(T_i\) with \(i\ge1\) equals \(N\bmod k\). At all remaining odd primes choose \(t=N/(k+1)\bmod\ell\). This is defined because each odd prime dividing \(k+1\) is smaller than \(k\) and hence divides \(N\). All \(T_i\) then equal that nonzero fixed point, and \(R\) is \(k\) times it.
+
+\clearpage
+\section{Counting the prime values}
+
+We give the averaging argument since a mean count over targets alone does not imply a density-one lower bound. In the preceding strip let \(Z_N\) be the sum over \(t\) of the product of the \(m=d+2\) prime indicators for \(T_0,\ldots,T_d,R\), each prime weighted by its logarithm. We count before the \(O_{k,d}(1)\) deletions.
+
+Fix \(z\) and let \(W\) be the product of primes through \(z\), increasing \(z\) first to include the primes through \(k\) and the prime divisors of the \(t\)-coefficients and of the nonzero two-by-two determinants of the forms in \((N,t)\). Work on a target residue \(b\bmod W\) specifying the given least missing prime. The linear-forms theorem in the primes~\cite{gt,tt} applies after substituting \(N=Wn+b\). In the first moment the coefficient vectors are pairwise nonproportional by the zero test in Section 2. In the second moment take two copies with variables \(t,u\) and common \(N\). The nonzero \(t\)- and \(u\)-coefficients give nonproportionality across copies. The strips and their doubled version are convex. Replacing von Mangoldt weights by prime-only logarithms costs \(o(1)\) after volume normalization: each form has only \(O(\sqrt X\log X)\) possible proper prime-power values, each with \(O_{W,k,d}(X^{j-1})\) preimages in dimension \(j=2,3\), and the remaining weights are logarithmic.
+
+Let expectations average uniformly over the chosen target class in \((X,2X]\). The real lengths of the fibers are \(\delta X\) and \((\delta X)^2\). For \(\ell\mid W\) the local factors for the first and second moments are \(v_\ell(b)\) and \(v_\ell(b)^2\). For \(\ell\nmid W\) they are the residue averages \(\E_h v_\ell(h)\) and \(\E_h v_\ell(h)^2\). Indeed \(W\) is invertible there, and \(t,u\) are independent when \(N\bmod\ell\) is fixed. Outside \(W\) there is one forbidden residue if \(h=0\), and \(m\) distinct forbidden residues otherwise. These two normalized local weights differ by \(O_d(1/\ell)\), and the exceptional residue has frequency \(1/\ell\). Thus, as \(X\to\infty\) with \(z\) fixed,
+\[
+ \frac{\E Z_N^2}{(\E Z_N)^2}
+ \longrightarrow
+ \prod_{\ell>z}\frac{\E_h v_\ell(h)^2}{(\E_h v_\ell(h))^2}
+ =1+O_d\left(\sum_{\ell>z}\ell^{-3}\right).
+\]
+The limiting normalized mean \(\E Z_N/(\delta X)\) has a positive lower bound independent of \(z,b\). The finitely many exceptional primes have positive factors on the allowed classes. At every other prime both values are bounded below by \((1-m/\ell)/(1-1/\ell)^m=1+O_d(\ell^{-2})\), taking the finite cutoff sufficiently large. The product of these lower bounds stays positive.
+
+Chebyshev's inequality bounds the limiting upper fraction of targets with \(Z_N\) less than half its mean by \(O_d(\sum_{\ell>z}\ell^{-3})\). Average over the finitely many allowed classes at fixed \(z\), then let \(z\to\infty\). Thus \(Z_N\gg_{k,d}X\) outside \(o_{k,d}(X)\) targets of this kind on each dyadic interval. Removing the exceptional arguments costs \(O_{k,d}((\log X)^m)\) in weighted count. Dividing by \(O_d((\log X)^m)\) and summing dyadic exceptional counts proves part 2.
+
+For any fixed cutoff \(B\), apply part 2 to each \(k\le B\). The constants for this finite list are eventually larger than \(1/w(N)\). The remaining even targets have relative density \(1/\prod_{3\le p\le B,\ p\ {\rm prime}}p\), since all those primes must divide \(N\). Let \(B\to\infty\) to prove part 3. \hfill\(\square\)
+
+\clearpage
+\section{Backtracking and examples}
+
+For \(k=3\), each constructed edge presents the two distinct factor choices \(3,T_{i-1}\). If \(N\equiv8\bmod30\) and \(N\) is large, the least factors of \(N-3\) and \(N-5\) are 5 and 3, respectively. At every nonterminal vertex of a constructed path, taking the smaller factor therefore enters the same cycle. Almost every target in this progression has \(\gg_d N/L^{d+2}\) of the specified pairs: in the proof of part 2 simply fix the target class at 5 as well. From the designated root all \(d\) larger-factor choices are necessary to reach its designated pair. Other choices can lead to other pairs under full backtracking.
+
+\[
+ \begin{array}{c|l|l}
+ N & \text{path from the root} & \text{terminal pair}\\ \hline
+ 6368 & 2267\to1367\to1667\to1567 & 1567+4801\\
+ 8498 & 3137\to1787\to2237\to2087\to2137 & 2137+6361\\
+ 1548 & 383\to233\to263\to257 & 257+1291\\
+ 150  & 31\to17\to19 & 19+131
+ \end{array}
+\]
+The least missing primes in the four rows are \(3,3,5,7\). Direct enumeration at \(N=100{,}000\) gives \((A_0,A_1,A_2,A_3)=(810,301,143,83)\). The accompanying script checks all possible parents in each displayed example and enumerates simple paths for the depth counts. The bounds leave open the role of the powers of \(\log\log N\) and the variation of the leading factor with \(N\).
+
+\paragraph{Origin of the problem.}
+Blake A. Myers's 2016--2017 unpublished notes on prime-pairing arches and his proposed backtracking rule motivated this question. The present argument and text were developed with OpenAI Codex in the \href{https://github.com/PrototypeVersions/UWgoldbach}{UWgoldbach project}.
+
+\begin{thebibliography}{9}
+\bibitem{bozek} A. Bo\.zek, \emph{Exceptional autonomous components of Goldbach factorization graphs} (2019), \href{https://arxiv.org/abs/1909.09900}{arXiv:1909.09900}.
+\bibitem{ford} K. Ford, \emph{Sieve Methods Lecture Notes}, Theorem 2.5, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{University of Illinois lecture notes}.
+\bibitem{fkl} K. Ford, S. V. Konyagin and F. Luca, \emph{Prime chains and Pratt trees}, Geom. Funct. Anal. \textbf{20} (2010), 1231--1258. \href{https://arxiv.org/abs/0904.0473}{arXiv:0904.0473}.
+\bibitem{gt} B. Green and T. Tao, \emph{Linear equations in primes}, Ann. of Math. \textbf{171} (2010), 1753--1850. \href{https://annals.math.princeton.edu/2010/171-3/p08}{Journal article}.
+\bibitem{tt} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions}, \href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}, \href{https://doi.org/10.4171/JEMS/1404}{J. Eur. Math. Soc.}
+\end{thebibliography}
+\end{document}
+
