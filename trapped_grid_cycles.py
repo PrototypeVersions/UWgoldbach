@@ -1,6 +1,6 @@
 """Exact full-backtracking test for intervals of even arches, using small-prime cycles."""
 import argparse
-from math import isqrt
+from math import isqrt, prod
 
 
 def small_primes(limit):
@@ -145,8 +145,13 @@ def controls():
             assert 1693 in edges[1063] and 67 in edges[1117]
             assert set(edges[67]) <= core
             cycle = (1693, 1483, 1553, 353, 827, 1063)
+            cofactors = []
             for p, q in zip(cycle, cycle[1:] + cycle[:1]):
-                assert q in edges[p] and set(edges[p]) - {q} <= core
+                assert set(edges[p]) - core == {q}
+                assert (n-p) % (q*q) != 0
+                cofactors.append((n-p)//q)
+            assert cofactors == [3, 3, 13, 7, 5, 3]
+            assert prod(cofactors) == 2*n+1
             assert 29 in terminals and 6113 in terminals
 
     n = 9058478
@@ -161,6 +166,7 @@ def controls():
         assert not prime(n-v) and set(list(table.choices(n-v))[:2]) <= closed
     for v in rows + cols:
         assert list(table.choices(n-v))[:3] == [3, 5, 7]
+    assert set(table.choices(n-863)) - closed == {7, 86263}
     for a in rows:
         for b in cols:
             p = n-a*b
