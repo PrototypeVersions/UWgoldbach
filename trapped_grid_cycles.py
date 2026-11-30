@@ -94,7 +94,7 @@ def classify_cycles(n, table):
 def controls():
     from itertools import combinations
 
-    from arch_experiments import prime_data
+    from arch_experiments import prime_data, trapped_closure
     from descending_paths import graph, distances
     from semiprime_grids import dead_edges, complete_grid
 
@@ -134,6 +134,21 @@ def controls():
                     count = len(dead.intersection(rows)) * min(3, len(dead.intersection(common)))
                     largest = count if largest is None else max(largest, count)
             assert largest == max_dead_in_grid[n]
+        if n == 6142:
+            core = trapped_closure(n, 3, factors, least)
+            assert core == {3, 5, 7, 13, 17, 19, 157, 227, 409, 877}
+            for a in (3, 5):
+                for b in (1063, 1117):
+                    p = n-a*b
+                    assert edges[p] == (a, b) and p in dead
+            assert {1693, 67}.isdisjoint(core)
+            assert 1693 in edges[1063] and 67 in edges[1117]
+            assert set(edges[67]) <= core
+            cycle = (1693, 1483, 1553, 353, 827, 1063)
+            for p, q in zip(cycle, cycle[1:] + cycle[:1]):
+                assert q in edges[p] and set(edges[p]) - {q} <= core
+            assert 29 in terminals and 6113 in terminals
+
     n = 9058478
     table = FactorTable(n, n)
     rows, cols = [23, 233, 443], [863, 6113, 12413]
@@ -150,8 +165,8 @@ def controls():
         for b in cols:
             p = n-a*b
             assert prime(p) and list(table.choices(n-p)) == [a, b]
-    print('All-vertex controls, modulo-three paths, full and partial grid maxima, '
-          'and the nine-root width-two witness passed.')
+    print('All-vertex controls, modulo-three paths, grid maxima, distinct dead '
+          'branches at 6142, and the nine-root width-two witness passed.')
 
 
 def main():
