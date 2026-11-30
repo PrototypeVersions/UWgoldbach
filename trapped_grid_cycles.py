@@ -153,6 +153,11 @@ def controls():
             assert cofactors == [3, 3, 13, 7, 5, 3]
             assert prod(cofactors) == 2*n+1
             assert 29 in terminals and 6113 in terminals
+            merger = {3089, 43, 107, 71, 467}
+            assert merger <= dead - core
+            assert edges[3089] == (43, 71)
+            assert 107 in edges[43] and 71 in edges[107] and 467 in edges[71]
+            assert set(edges[467]) <= core
 
     n = 9058478
     table = FactorTable(n, n)
@@ -171,8 +176,31 @@ def controls():
         for b in cols:
             p = n-a*b
             assert prime(p) and list(table.choices(n-p)) == [a, b]
-    print('All-vertex controls, modulo-three paths, grid maxima, distinct dead '
-          'branches at 6142, and the nine-root width-two witness passed.')
+
+    n = 25826780
+    table = FactorTable(n, n)
+    trees = {
+        1549: (47, 163, 3, 29, 43, 139),
+        2143: (251, 751, 19, 53, 157, 271),
+        2917: (941, 2111, 13, 17, 409, 1619),
+        3169: (773, 3037, 31, 137, 11, 37),
+    }
+    used = set(trees)
+    for start, (a, b, aa, ab, ba, bb) in trees.items():
+        for parent, children in ((start, (a, b)), (a, (aa, ab)), (b, (ba, bb))):
+            assert prime(parent) and n % parent
+            for child in children:
+                assert prime(child) and child < parent and child not in used
+                assert (n-parent) % child == 0 and child < n-parent
+                used.add(child)
+    assert len(used) == 28
+    for a in (1549, 2143):
+        for b in (2917, 3169):
+            assert prime(n-a*b) and n % (n-a*b)
+    leaves = set(used) - set(trees) - {q for tree in trees.values() for q in tree[:2]}
+    assert {p for p in leaves if prime(n-p)} == {13, 157, 271, 409}
+    print('All-vertex controls, grid maxima, trapped mergers, the nine-root '
+          'width-two witness, and four disjoint binary trees passed.')
 
 
 def main():
